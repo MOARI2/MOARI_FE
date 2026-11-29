@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const StyledButton = ({ onClick, children, type = "button", variant = "primary" }) => {
   const [isHovered, setIsHovered] = useState(false);

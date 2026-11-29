@@ -27,7 +27,7 @@ export default function AiInterviewSetupPage() {
         if (ignore) return;
         setOptions(data);
         setQuestionCount(data.defaultQuestionCount);
-      } catch (err) {
+      } catch {
         if (!ignore) setError('설정 정보를 불러오지 못했어요. 다시 시도해주세요.');
       } finally {
         if (!ignore) setIsLoading(false);
@@ -56,7 +56,7 @@ export default function AiInterviewSetupPage() {
 
       setInterview(interview);
       navigate(`/ai-interview/${interview.interviewId}`);
-    } catch (err) {
+    } catch {
       setError('면접을 시작하지 못했어요. 다시 시도해주세요.');
       setIsSubmitting(false);
     }

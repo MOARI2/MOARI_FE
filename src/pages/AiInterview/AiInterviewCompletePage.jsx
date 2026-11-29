@@ -17,7 +17,7 @@ export default function AiInterviewCompletePage() {
       try {
         await completeAiInterview(Number(interviewId));
         if (!ignore) setIsDone(true);
-      } catch (err) {
+      } catch {
         if (!ignore) setError('결과 생성에 실패했어요. 다시 시도해주세요.');
       }
     };

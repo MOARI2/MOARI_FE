@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { getCategories } from '../../../api/clubApi';
 import { getMyProfile } from '../../../api/userApi';
 import { useNavigate, useLocation } from 'react-router-dom';
@@ -44,12 +44,11 @@ const ClubRegisterPage = () => {
   const [oneLineIntro, setOneLineIntro] = useState(
     state?.oneLineIntro || state?.shortDescription || ''
   );
-  const [isHovered, setIsHovered] = useState(false);
   
 
 
 
-  const [urlFields, setUrlFields] = useState(
+  const [urlFields, setUrlFields] = useState(() =>
     state?.urlFields ||
     (state?.links && typeof state.links === 'object'
       ? Object.entries(state.links).map(([key, url], index) => ({
@@ -280,16 +279,6 @@ const ClubRegisterPage = () => {
       } 
     });
   };
-
-  const DAYS = [
-    '월요일',
-    '화요일',
-    '수요일',
-    '목요일',
-    '금요일',
-    '토요일',
-    '일요일',
-  ];
 
   const TIMES = [];
 

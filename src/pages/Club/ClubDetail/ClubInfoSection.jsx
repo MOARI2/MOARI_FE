@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom'; 
 import CategoryBadge from "../../../components/common/Badge/CategoryBadge/CategoryBadge";
 import RecruitStatusBadge from "../../../components/common/Badge/RecruitStatusBadge/RecruitStatusBadge";
@@ -153,7 +153,7 @@ import { addFavoriteClub, deleteFavoriteClub } from '../../../api/userApi';
     <div style={{ width: '760px', position: 'relative', background: 'white', boxShadow: '0px 8px 24px rgba(0, 0, 0, 0.10)', borderRadius: '24px', padding: '32px', boxSizing: 'border-box', margin: '0 auto' }}>
       
       {/* 1. 커버 이미지 */}
-      <div onClick={() => setModalImage(coverImageUrl)} style={{ width: '696px', height: '170px', background: '#EEEDFE', borderRadius: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#534AB7', fontWeight: '700', cursor: 'pointer', overflow: 'hidden' }}>
+      <div onClick={() => coverImageUrl && failedCoverImageUrl !== coverImageUrl && setModalImage(coverImageUrl)} style={{ width: '696px', height: '170px', background: '#EEEDFE', borderRadius: '18px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#534AB7', fontWeight: '700', cursor: 'pointer', overflow: 'hidden' }}>
         {coverImageUrl && failedCoverImageUrl !== coverImageUrl ? (
           <img
             src={coverImageUrl}
@@ -169,7 +169,7 @@ import { addFavoriteClub, deleteFavoriteClub } from '../../../api/userApi';
       {/* 2. 헤더 정보 */}
       <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', gap: '15px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-          <div onClick={() => setModalImage(profileImageUrl)} style={{ width: '87px', height: '87px', background: '#EEEDFE', borderRadius: '14px', boxShadow: '4px 4px 2px rgba(0, 0, 0, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#534AB7', fontWeight: '700', fontSize: '12px', cursor: 'pointer', overflow: 'hidden' }}>
+          <div onClick={() => profileImageUrl && failedProfileImageUrl !== profileImageUrl && setModalImage(profileImageUrl)} style={{ width: '87px', height: '87px', background: '#EEEDFE', borderRadius: '14px', boxShadow: '4px 4px 2px rgba(0, 0, 0, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#534AB7', fontWeight: '700', fontSize: '12px', cursor: 'pointer', overflow: 'hidden' }}>
             {profileImageUrl && failedProfileImageUrl !== profileImageUrl ? (
               <img
                 src={profileImageUrl}
@@ -332,6 +332,20 @@ import { addFavoriteClub, deleteFavoriteClub } from '../../../api/userApi';
           <ReportSection clubId={displayClub.id || displayClub.clubId || clubId} />
         )}
       </div>
+
+      {/* 이미지 확대 모달: 커버/프로필 이미지를 클릭하면 열리고, 배경을 클릭하면 닫힘 */}
+      {modalImage && (
+        <div
+          onClick={() => setModalImage(null)}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(0, 0, 0, 0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000, cursor: 'zoom-out' }}
+        >
+          <img
+            src={modalImage}
+            alt={`${displayClub.name || displayClub.clubName} 이미지 확대`}
+            style={{ maxWidth: '90vw', maxHeight: '90vh', borderRadius: '12px', objectFit: 'contain' }}
+          />
+        </div>
+      )}
     </div>
   );
 };

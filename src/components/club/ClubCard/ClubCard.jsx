@@ -30,7 +30,6 @@ function ClubCard({
   title,
   category,
   description,
-  recruiting,
   rating,
   favoriteCount,
   imageUrl,

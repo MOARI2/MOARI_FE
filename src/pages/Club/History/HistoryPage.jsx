@@ -55,30 +55,12 @@ const getFieldName = (field) => fieldNameMap[field] || field;
 const isImageField = (field) => {
   return field.includes('Image') || field.includes('image') || field.includes('Url') || field.includes('url');
 };
-const formatHistoryValue = (field, value) => {
-  if (field !== 'links') return value || '-';
-
-  try {
-    const links = JSON.parse(value || '[]');
-
-    if (!Array.isArray(links) || links.length === 0) {
-      return '없음';
-    }
-
-    return links
-      .map((link) => `${link.type}: ${link.url}`)
-      .join('\n');
-  } catch (error) {
-    return value || '-';
-  }
-};
-
 const parseLinks = (value) => {
   if (!value || value === '-' || value === '[]') return [];
   try {
     const parsed = JSON.parse(value);
     return Array.isArray(parsed) ? parsed : [];
-  } catch (error) {
+  } catch {
     return [];
   }
 };
@@ -123,7 +105,7 @@ const parseSchedules = (value) => {
     return Array.isArray(parsed)
       ? parsed
       : [];
-  } catch (error) {
+  } catch {
     return [];
   }
 };
