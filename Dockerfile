@@ -13,6 +13,10 @@ RUN npm ci
 # 소스 코드 복사
 COPY . .
 
+#빌드 시 API 주소 전달받기
+ARG VITE_API_BASE_URL
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+
 # Vite 빌드
 RUN npm run build
 
