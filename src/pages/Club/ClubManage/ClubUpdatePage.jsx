@@ -1,5 +1,5 @@
 // 동아리 수정페이지
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Header from '../../../components/common/Header/Header';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import RecruitStatusSection from '../../../components/club/RecruitStatusSection/RecruitStatusSection';
@@ -7,12 +7,100 @@ import { getClubDetail } from '../../../api/clubApi';
 
 import ScheduleSection from '../../../components/club/ScheduleSection/ScheduleSection';
 
+// 상태를 사용하지 않는 순수 함수는 컴포넌트 밖에 둔다.
+// (렌더마다 새로 만들어지지 않아 useEffect 의존성 문제가 생기지 않음)
+const formatLocalDate = (date) => {
+  if (!date) return null;
+
+  if (typeof date === 'string') {
+    return date.slice(0, 10);
+  }
+
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+};
+
+
+const formatDisplayDate = (date) => {
+  if (!date) return '';
+
+  const formatted = formatLocalDate(date);
+  if (!formatted) return '';
+
+  return formatted.replaceAll('-', '.');
+};
+
+
+const normalizeUpdateData = (data) => ({
+  categoryId: data.categoryId || '',
+  oneLineIntro: data.oneLineIntro || '',
+  description: data.description || '',
+  activity: data.activity || '',
+
+  recruitStartAt: formatLocalDate(data.recruitInfo?.recruitStartAt),
+  recruitEndAt: formatLocalDate(data.recruitInfo?.recruitEndAt),
+
+  schedules: (data.schedules || []).map((schedule) => ({
+    dayOfWeek: schedule.dayOfWeek || '',
+    startTime: schedule.startTime?.slice(0, 8) || '',
+    endTime: schedule.endTime?.slice(0, 8) || '',
+  })),
+
+  links: (data.urlFields || [])
+    .filter(
+      (field) =>
+        field.selectedValue &&
+        field.selectedValue !== 'URL' &&
+        field.urlValue
+    )
+    .map((field) => ({
+      selectedValue: field.selectedValue,
+      customLabel: field.customLabel || '',
+      urlValue: field.urlValue || '',
+    })),
+
+  coverImage: data.coverImage || null,
+  profileImage: data.profileImage || null,
+});
+
+
 const ClubUpdatePage = () => {
   const { clubId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const returnedData = location.state;
 
+  const [clubName, setClubName] = useState('');
+  const [oneLineIntro, setOneLineIntro] = useState('');
+  const [description, setDescription] = useState('');
+  const [activity, setActivity] = useState('');
+  const [categoryId, setCategoryId] = useState('');
+  const [schoolName, setSchoolName] = useState('');
+  const [recruitStatus, setRecruitStatus] = useState(''); 
+  const [recruitInfo, setRecruitInfo] = useState({
+    isRecruiting: false,
+    recruitStartAt: null,
+    recruitEndAt: null,
+  });
+  const [urlFields, setUrlFields] = useState(() => [{ id: Date.now(), type: 'select', selectedValue: 'URL' }]);
+  const [isHovered, setIsHovered] = useState(false);
+  const [coverImage, setCoverImage] = useState(null);
+  const [profileImage, setProfileImage] = useState(null);
+  const [coverImageFile, setCoverImageFile] = useState(null);
+  const [profileImageFile, setProfileImageFile] = useState(null);
+  const [schedules, setSchedules] = useState([
+    {
+      dayOfWeek: '',
+      startTime: '',
+      endTime: '',
+    },
+  ]);
+  const [originalData, setOriginalData] = useState(null);
+
+  // 수정 페이지 진입 시: 미리보기에서 돌아온 데이터가 있으면 복원, 없으면 서버에서 조회
   useEffect(() => {
     if (returnedData) {
       setClubName(returnedData.clubName || returnedData.name || '');
@@ -165,92 +253,6 @@ setOriginalData(
 
     fetchClubDetailForUpdate();
   }, [clubId, returnedData]);
-
-
-
-  const [clubName, setClubName] = useState('');
-  const [oneLineIntro, setOneLineIntro] = useState('');
-  const [description, setDescription] = useState('');
-  const [activity, setActivity] = useState('');
-  const [categoryId, setCategoryId] = useState('');
-  const [schoolName, setSchoolName] = useState('');
-  const [recruitStatus, setRecruitStatus] = useState(''); 
-  const [recruitInfo, setRecruitInfo] = useState({
-    isRecruiting: false,
-    recruitStartAt: null,
-    recruitEndAt: null,
-  });
-  const [urlFields, setUrlFields] = useState([{ id: Date.now(), type: 'select', selectedValue: 'URL' }]);
-  const [isHovered, setIsHovered] = useState(false);
-  const [coverImage, setCoverImage] = useState(null);
-  const [profileImage, setProfileImage] = useState(null);
-  const [coverImageFile, setCoverImageFile] = useState(null);
-  const [profileImageFile, setProfileImageFile] = useState(null);
-  const [schedules, setSchedules] = useState([
-    {
-      dayOfWeek: '',
-      startTime: '',
-      endTime: '',
-    },
-  ]);
-  const [originalData, setOriginalData] = useState(null);
-  
-  const formatLocalDate = (date) => {
-    if (!date) return null;
-
-    if (typeof date === 'string') {
-      return date.slice(0, 10);
-    }
-
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-
-    return `${year}-${month}-${day}`;
-  };
-
-
-  const formatDisplayDate = (date) => {
-    if (!date) return '';
-
-    const formatted = formatLocalDate(date);
-    if (!formatted) return '';
-
-    return formatted.replaceAll('-', '.');
-  };
-
-
-  const normalizeUpdateData = (data) => ({
-    categoryId: data.categoryId || '',
-    oneLineIntro: data.oneLineIntro || '',
-    description: data.description || '',
-    activity: data.activity || '',
-
-    recruitStartAt: formatLocalDate(data.recruitInfo?.recruitStartAt),
-    recruitEndAt: formatLocalDate(data.recruitInfo?.recruitEndAt),
-
-    schedules: (data.schedules || []).map((schedule) => ({
-      dayOfWeek: schedule.dayOfWeek || '',
-      startTime: schedule.startTime?.slice(0, 8) || '',
-      endTime: schedule.endTime?.slice(0, 8) || '',
-    })),
-
-    links: (data.urlFields || [])
-      .filter(
-        (field) =>
-          field.selectedValue &&
-          field.selectedValue !== 'URL' &&
-          field.urlValue
-      )
-      .map((field) => ({
-        selectedValue: field.selectedValue,
-        customLabel: field.customLabel || '',
-        urlValue: field.urlValue || '',
-      })),
-
-    coverImage: data.coverImage || null,
-    profileImage: data.profileImage || null,
-  });
 
 
   const coverInputRef = useRef(null);
