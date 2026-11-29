@@ -61,16 +61,7 @@ export default function ReviewModal({ clubId, clubName, onClose, onSuccess }) {
         keywordIds: selectedTagIds,
       };
 
-      console.log('리뷰 등록 keywordIds =', selectedTagIds);
-      console.log('리뷰 등록 keywordIds JSON =', JSON.stringify(selectedTagIds));
-
-      await createReview(clubId, {
-        rating,
-        content,
-        activityRating: activityIntensity,
-        sociabilityRating: friendshipRatio,
-        keywordIds: selectedTagIds,
-      });
+      await createReview(clubId, reviewData);
 
       alert('리뷰 등록 완료');
 

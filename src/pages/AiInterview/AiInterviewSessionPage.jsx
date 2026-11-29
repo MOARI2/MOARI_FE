@@ -42,7 +42,7 @@ export default function AiInterviewSessionPage() {
         const res = await getAiInterview(numericId);
         if (ignore) return;
         store.hydrateFromInterview(res.data.data);
-      } catch (err) {
+      } catch {
         if (!ignore) setError('면접 정보를 불러오지 못했어요.');
       } finally {
         if (!ignore) setIsLoading(false);
@@ -91,7 +91,7 @@ export default function AiInterviewSessionPage() {
       if (isCompleted) {
         navigate(`/ai-interview/${interviewId}/complete`);
       }
-    } catch (err) {
+    } catch {
       setError('답변 제출에 실패했어요. 다시 시도해주세요.');
     } finally {
       setIsSubmitting(false);
@@ -105,7 +105,7 @@ export default function AiInterviewSessionPage() {
     try {
       await endAiInterview(Number(interviewId));
       navigate(clubId ? `/club/${clubId}` : '/');
-    } catch (err) {
+    } catch {
       setError('면접 종료에 실패했어요.');
     }
   };

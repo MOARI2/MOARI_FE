@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 
 import { getClubDetail } from '../../../api/clubApi';
@@ -229,7 +229,7 @@ export default function ClubDetailPage() {
         if (!ignore) {
           setInterviewReviews(response.data?.data?.reviews || []);
         }
-      } catch (error) {
+      } catch {
         if (!ignore) {
           setInterviewReviews([]);
         }

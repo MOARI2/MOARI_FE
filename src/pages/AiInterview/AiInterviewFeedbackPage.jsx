@@ -29,7 +29,7 @@ export default function AiInterviewFeedbackPage() {
         if (ignore) return;
         setFeedbacks(res.data.data.feedbacks);
         store.setFeedback(res.data.data.feedbacks);
-      } catch (err) {
+      } catch {
         if (!ignore) setError('피드백을 불러오지 못했어요.');
       } finally {
         if (!ignore) setIsLoading(false);
