@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { login } from '../../api/authApi';
+import { setAuthToken, setLoginUser } from '../../api/authToken';
 import './AuthPage.css';
 
 export default function LoginPage() {
@@ -16,8 +17,8 @@ export default function LoginPage() {
 
       const res = await login(userId, password);
 
-      localStorage.setItem('accessToken', res.data.data.token);
-      localStorage.setItem('user', JSON.stringify(res.data.data.user));
+      setAuthToken(res.data.data.token);
+      setLoginUser(res.data.data.user);
 
       navigate('/');
     } catch (err) {
