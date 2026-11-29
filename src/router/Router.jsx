@@ -1,39 +1,46 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 
-import AccountSettingsPage from "../pages/AccountSettings/AccountSettingsPage";
-import FavoritesPage from "../pages/Favorites/FavoritesPage";
+// 첫 화면(로그인·홈)은 바로 불러온다.
 import HomePage from "../pages/Home/HomePage";
-import MyPage from "../pages/MyPage/MyPage";
-import MyReviewsPage from "../pages/MyReviews/MyReviewsPage";
-import SearchPage from "../pages/Search/SearchPage";
-
-import RecommendationsPage from "../pages/Recommendations/RecommendationsPage";
-
-import ComparisonPage from "../pages/Recommendations/ComparisonPage";
-
-import HistoryPage from "../pages/Club/History/HistoryPage";
-import ClubDetailPage from "../pages/Club/ClubDetail/ClubDetailPage";
-import ClubRegisterPage from "../pages/Club/ClubManage/ClubRegisterPage";
-import ClubRegisterPreviewPage from "../pages/Club/ClubManage/ClubRegisterPreviewPage";
-import ClubUpdatePage from "../pages/Club/ClubManage/ClubUpdatePage";
-import ClubUpdatePreviewPage from "../pages/Club/ClubManage/ClubUpdatePreviewPage.jsx";
-
 import LoginPage from "../pages/Auth/LoginPage";
-import SignupPage from "../pages/Auth/SignupPage";
-import FindAccountPage from "../pages/Auth/FindAccountPage";
 
-import InterviewReviewPage from "../pages/Interview/InterviewReviewPage";
+// 나머지 페이지는 해당 주소로 처음 이동할 때 불러온다.
+// 모든 페이지를 한 파일(681KB)에 담던 것을 페이지별 파일로 나눠 첫 로딩을 줄이기 위함.
 
-import AiInterviewSetupPage from "../pages/AiInterview/AiInterviewSetupPage";
-import AiInterviewSessionPage from "../pages/AiInterview/AiInterviewSessionPage";
-import AiInterviewCompletePage from "../pages/AiInterview/AiInterviewCompletePage";
-import AiInterviewResultPage from "../pages/AiInterview/AiInterviewResultPage";
-import AiInterviewFeedbackPage from "../pages/AiInterview/AiInterviewFeedbackPage";
+const AccountSettingsPage = lazy(() => import("../pages/AccountSettings/AccountSettingsPage"));
+const FavoritesPage = lazy(() => import("../pages/Favorites/FavoritesPage"));
+const MyPage = lazy(() => import("../pages/MyPage/MyPage"));
+const MyReviewsPage = lazy(() => import("../pages/MyReviews/MyReviewsPage"));
+const SearchPage = lazy(() => import("../pages/Search/SearchPage"));
+
+const RecommendationsPage = lazy(() => import("../pages/Recommendations/RecommendationsPage"));
+
+const ComparisonPage = lazy(() => import("../pages/Recommendations/ComparisonPage"));
+
+const HistoryPage = lazy(() => import("../pages/Club/History/HistoryPage"));
+const ClubDetailPage = lazy(() => import("../pages/Club/ClubDetail/ClubDetailPage"));
+const ClubRegisterPage = lazy(() => import("../pages/Club/ClubManage/ClubRegisterPage"));
+const ClubRegisterPreviewPage = lazy(() => import("../pages/Club/ClubManage/ClubRegisterPreviewPage"));
+const ClubUpdatePage = lazy(() => import("../pages/Club/ClubManage/ClubUpdatePage"));
+const ClubUpdatePreviewPage = lazy(() => import("../pages/Club/ClubManage/ClubUpdatePreviewPage.jsx"));
+
+const SignupPage = lazy(() => import("../pages/Auth/SignupPage"));
+const FindAccountPage = lazy(() => import("../pages/Auth/FindAccountPage"));
+
+const InterviewReviewPage = lazy(() => import("../pages/Interview/InterviewReviewPage"));
+
+const AiInterviewSetupPage = lazy(() => import("../pages/AiInterview/AiInterviewSetupPage"));
+const AiInterviewSessionPage = lazy(() => import("../pages/AiInterview/AiInterviewSessionPage"));
+const AiInterviewCompletePage = lazy(() => import("../pages/AiInterview/AiInterviewCompletePage"));
+const AiInterviewResultPage = lazy(() => import("../pages/AiInterview/AiInterviewResultPage"));
+const AiInterviewFeedbackPage = lazy(() => import("../pages/AiInterview/AiInterviewFeedbackPage"));
 
 export default function Router() {
   return (
     <BrowserRouter>
+      <Suspense fallback={<div className="page-loading">불러오는 중...</div>}>
       <Routes>
         <Route
           path="/"
@@ -224,6 +231,7 @@ export default function Router() {
           }
         />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }
