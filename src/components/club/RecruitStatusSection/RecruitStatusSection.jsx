@@ -1,7 +1,7 @@
 //등록, 수정 페이지에 들어갈 모집중, 모집 마감 버튼(+datePicker) 필터버튼, 
 // 실제 사용은  <RecruitStatusSection /> 이것만 들어가면 되고 위치 조정만 해주시면 될겁니다!
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 import RecruitStatusFilterButton from '../../common/Button/FilterButton/RecruitStatusFilterButton';
 
@@ -12,31 +12,27 @@ function RecruitStatusSection({
   onChange,
   initialValue,
 }) {
+  const getStatFromInitialValue = (value) =>
+    value?.isRecruiting ? '모집중' : '마감';
+
   const [selectedStat, setSelectedStat]
-    = useState('마감');
+    = useState(() => getStatFromInitialValue(initialValue));
 
   const [isOpen, setIsOpen]
     = useState(false);
 
-  const [recruitRange, setRecruitRange]
-    = useState(null);
-  console.log('selectedStat =', selectedStat);
-  useEffect(() => {
-    
-    if (!initialValue) return;
+  // 부모가 initialValue를 나중에 넘겨주는 경우(수정 페이지에서 API 응답 후)
+  // useEffect 대신 렌더 중에 비교해서 상태를 맞춘다. (react.dev "You Might Not Need an Effect")
+  const [prevInitialValue, setPrevInitialValue]
+    = useState(initialValue);
 
-    if (initialValue.isRecruiting) {
-        setSelectedStat('모집중');
+  if (initialValue !== prevInitialValue) {
+    setPrevInitialValue(initialValue);
 
-        setRecruitRange({
-            startDate: initialValue.recruitStartAt,
-            endDate: initialValue.recruitEndAt,
-        });
-    } else {
-        setSelectedStat('마감');
-        setRecruitRange(null);
+    if (initialValue) {
+      setSelectedStat(getStatFromInitialValue(initialValue));
     }
-  }, [initialValue]);
+  }
 
   return (
     <div
@@ -70,8 +66,6 @@ function RecruitStatusSection({
           onClick={() => {
             setSelectedStat('마감');
 
-            setRecruitRange(null);
-
             setIsOpen(false);
 
             onChange?.({
@@ -91,8 +85,6 @@ function RecruitStatusSection({
           }
 
           onApply={(range) => {
-            setRecruitRange(range);
-
             setIsOpen(false);
 
             onChange?.({
