@@ -31,7 +31,7 @@ export default function AiInterviewResultPage() {
 
         try {
           resultRes = await getAiInterviewResult(Number(interviewId));
-        } catch (resultError) {
+        } catch {
           await completeAiInterview(Number(interviewId));
           resultRes = await getAiInterviewResult(Number(interviewId));
         }
@@ -45,7 +45,7 @@ export default function AiInterviewResultPage() {
           const interviewRes = await getAiInterview(Number(interviewId));
           if (!ignore) setClubId(interviewRes.data.data.clubId);
         }
-      } catch (err) {
+      } catch {
         if (!ignore) setError('결과를 불러오지 못했어요.');
       } finally {
         if (!ignore) setIsLoading(false);

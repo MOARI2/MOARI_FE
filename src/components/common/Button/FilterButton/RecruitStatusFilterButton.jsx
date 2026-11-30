@@ -1,5 +1,4 @@
 // src/components/common/Button/FilterButton/RecruitStatusFilterButton.jsx
-import React from 'react';
 
 const RecruitStatusFilterButton = ({ status, isActive, onClick }) => {
   return (

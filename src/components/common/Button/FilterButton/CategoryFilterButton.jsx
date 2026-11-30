@@ -1,5 +1,4 @@
 // src/components/common/Button/FilterButton/CategoryFilterButton.jsx
-import React from 'react';
 
 const CategoryFilterButton = ({ label, isActive, onClick }) => {
   return (

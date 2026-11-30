@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import './ClubCardMain.css';
 import CategoryBadge from '../../common/Badge/CategoryBadge/CategoryBadge';
 import RecruitStatusBadge from '../../common/Badge/RecruitStatusBadge/RecruitStatusBadge';

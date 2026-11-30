@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import Header from '../../../components/common/Header/Header';
 import StyledButton from '../../../components/common/Button/StyledButton';

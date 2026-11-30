@@ -1,39 +1,49 @@
+import { Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
+import { lazyPage } from "./lazyPage";
+import ErrorBoundary from "../components/common/ErrorBoundary/ErrorBoundary";
 
-import AccountSettingsPage from "../pages/AccountSettings/AccountSettingsPage";
-import FavoritesPage from "../pages/Favorites/FavoritesPage";
+// 첫 화면(로그인·홈)은 바로 불러온다.
 import HomePage from "../pages/Home/HomePage";
-import MyPage from "../pages/MyPage/MyPage";
-import MyReviewsPage from "../pages/MyReviews/MyReviewsPage";
-import SearchPage from "../pages/Search/SearchPage";
-
-import RecommendationsPage from "../pages/Recommendations/RecommendationsPage";
-
-import ComparisonPage from "../pages/Recommendations/ComparisonPage";
-
-import HistoryPage from "../pages/Club/History/HistoryPage";
-import ClubDetailPage from "../pages/Club/ClubDetail/ClubDetailPage";
-import ClubRegisterPage from "../pages/Club/ClubManage/ClubRegisterPage";
-import ClubRegisterPreviewPage from "../pages/Club/ClubManage/ClubRegisterPreviewPage";
-import ClubUpdatePage from "../pages/Club/ClubManage/ClubUpdatePage";
-import ClubUpdatePreviewPage from "../pages/Club/ClubManage/ClubUpdatePreviewPage.jsx";
-
 import LoginPage from "../pages/Auth/LoginPage";
-import SignupPage from "../pages/Auth/SignupPage";
-import FindAccountPage from "../pages/Auth/FindAccountPage";
 
-import InterviewReviewPage from "../pages/Interview/InterviewReviewPage";
+// 나머지 페이지는 해당 주소로 처음 이동할 때 불러온다.
+// 모든 페이지를 한 파일(681KB)에 담던 것을 페이지별 파일로 나눠 첫 로딩을 줄이기 위함.
 
-import AiInterviewSetupPage from "../pages/AiInterview/AiInterviewSetupPage";
-import AiInterviewSessionPage from "../pages/AiInterview/AiInterviewSessionPage";
-import AiInterviewCompletePage from "../pages/AiInterview/AiInterviewCompletePage";
-import AiInterviewResultPage from "../pages/AiInterview/AiInterviewResultPage";
-import AiInterviewFeedbackPage from "../pages/AiInterview/AiInterviewFeedbackPage";
+const AccountSettingsPage = lazyPage(() => import("../pages/AccountSettings/AccountSettingsPage"));
+const FavoritesPage = lazyPage(() => import("../pages/Favorites/FavoritesPage"));
+const MyPage = lazyPage(() => import("../pages/MyPage/MyPage"));
+const MyReviewsPage = lazyPage(() => import("../pages/MyReviews/MyReviewsPage"));
+const SearchPage = lazyPage(() => import("../pages/Search/SearchPage"));
+
+const RecommendationsPage = lazyPage(() => import("../pages/Recommendations/RecommendationsPage"));
+
+const ComparisonPage = lazyPage(() => import("../pages/Recommendations/ComparisonPage"));
+
+const HistoryPage = lazyPage(() => import("../pages/Club/History/HistoryPage"));
+const ClubDetailPage = lazyPage(() => import("../pages/Club/ClubDetail/ClubDetailPage"));
+const ClubRegisterPage = lazyPage(() => import("../pages/Club/ClubManage/ClubRegisterPage"));
+const ClubRegisterPreviewPage = lazyPage(() => import("../pages/Club/ClubManage/ClubRegisterPreviewPage"));
+const ClubUpdatePage = lazyPage(() => import("../pages/Club/ClubManage/ClubUpdatePage"));
+const ClubUpdatePreviewPage = lazyPage(() => import("../pages/Club/ClubManage/ClubUpdatePreviewPage.jsx"));
+
+const SignupPage = lazyPage(() => import("../pages/Auth/SignupPage"));
+const FindAccountPage = lazyPage(() => import("../pages/Auth/FindAccountPage"));
+
+const InterviewReviewPage = lazyPage(() => import("../pages/Interview/InterviewReviewPage"));
+
+const AiInterviewSetupPage = lazyPage(() => import("../pages/AiInterview/AiInterviewSetupPage"));
+const AiInterviewSessionPage = lazyPage(() => import("../pages/AiInterview/AiInterviewSessionPage"));
+const AiInterviewCompletePage = lazyPage(() => import("../pages/AiInterview/AiInterviewCompletePage"));
+const AiInterviewResultPage = lazyPage(() => import("../pages/AiInterview/AiInterviewResultPage"));
+const AiInterviewFeedbackPage = lazyPage(() => import("../pages/AiInterview/AiInterviewFeedbackPage"));
 
 export default function Router() {
   return (
     <BrowserRouter>
+      <ErrorBoundary>
+      <Suspense fallback={<div className="page-loading">불러오는 중...</div>}>
       <Routes>
         <Route
           path="/"
@@ -224,6 +234,8 @@ export default function Router() {
           }
         />
       </Routes>
+      </Suspense>
+      </ErrorBoundary>
     </BrowserRouter>
   );
 }

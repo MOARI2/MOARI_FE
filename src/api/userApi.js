@@ -1,34 +1,7 @@
-import axios from 'axios';
+import apiClient from './axios';
 
-export const AUTH_TOKEN_KEY = 'accessToken';
-const LEGACY_AUTH_TOKEN_KEY = 'moariAccessToken';
-const DEV_AUTH_TOKEN = import.meta.env.VITE_DEV_AUTH_TOKEN || '';
-
-const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ,
-});
-
-apiClient.interceptors.request.use((config) => {
-  const token = localStorage.getItem(AUTH_TOKEN_KEY) ||
-    localStorage.getItem(LEGACY_AUTH_TOKEN_KEY) ||
-    (import.meta.env.DEV ? DEV_AUTH_TOKEN : '');
-
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-
-  return config;
-});
-
-export function setAuthToken(token) {
-  localStorage.setItem(AUTH_TOKEN_KEY, token);
-}
-
-export function removeAuthToken() {
-  localStorage.removeItem(AUTH_TOKEN_KEY);
-  localStorage.removeItem(LEGACY_AUTH_TOKEN_KEY);
-  localStorage.removeItem('user');
-}
+// 기존 페이지들이 userApi에서 가져다 쓰고 있어서 그대로 내보낸다.
+export { AUTH_TOKEN_KEY, setAuthToken, removeAuthToken } from './authToken';
 
 export async function getMyProfile() {
   const response = await apiClient.get('/users/me');
