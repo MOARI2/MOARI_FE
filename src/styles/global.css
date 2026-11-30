@@ -9,3 +9,13 @@ body {
   /*background-color: #fff;*/
   background-color: var(--color-primary-bg);
 }
+
+/* 페이지를 불러오는 동안 보여주는 문구 */
+.page-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}

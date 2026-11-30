@@ -1,39 +1,71 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 
-import AccountSettingsPage from "../pages/AccountSettings/AccountSettingsPage";
-import FavoritesPage from "../pages/Favorites/FavoritesPage";
+// 첫 화면(로그인·홈)은 바로 불러온다.
 import HomePage from "../pages/Home/HomePage";
-import MyPage from "../pages/MyPage/MyPage";
-import MyReviewsPage from "../pages/MyReviews/MyReviewsPage";
-import SearchPage from "../pages/Search/SearchPage";
-
-import RecommendationsPage from "../pages/Recommendations/RecommendationsPage";
-
-import ComparisonPage from "../pages/Recommendations/ComparisonPage";
-
-import HistoryPage from "../pages/Club/History/HistoryPage";
-import ClubDetailPage from "../pages/Club/ClubDetail/ClubDetailPage";
-import ClubRegisterPage from "../pages/Club/ClubManage/ClubRegisterPage";
-import ClubRegisterPreviewPage from "../pages/Club/ClubManage/ClubRegisterPreviewPage";
-import ClubUpdatePage from "../pages/Club/ClubManage/ClubUpdatePage";
-import ClubUpdatePreviewPage from "../pages/Club/ClubManage/ClubUpdatePreviewPage.jsx";
-
 import LoginPage from "../pages/Auth/LoginPage";
-import SignupPage from "../pages/Auth/SignupPage";
-import FindAccountPage from "../pages/Auth/FindAccountPage";
 
-import InterviewReviewPage from "../pages/Interview/InterviewReviewPage";
+// 재배포 후에는 페이지 파일 이름이 바뀌어, 열어 둔 화면에서 이동하면 이전 파일을 못 찾는다.
+// 이때 한 번만 새로고침해 새 파일을 받는다. (계속 실패하면 새로고침을 반복하지 않고 에러를 낸다)
+const RELOAD_KEY = 'pageReloadedAfterChunkError';
 
-import AiInterviewSetupPage from "../pages/AiInterview/AiInterviewSetupPage";
-import AiInterviewSessionPage from "../pages/AiInterview/AiInterviewSessionPage";
-import AiInterviewCompletePage from "../pages/AiInterview/AiInterviewCompletePage";
-import AiInterviewResultPage from "../pages/AiInterview/AiInterviewResultPage";
-import AiInterviewFeedbackPage from "../pages/AiInterview/AiInterviewFeedbackPage";
+function lazyPage(load) {
+  return lazy(() =>
+    load()
+      .then((module) => {
+        try { sessionStorage.removeItem(RELOAD_KEY); } catch { /* 저장소 사용 불가 시 무시 */ }
+        return module;
+      })
+      .catch((error) => {
+        let reloaded = true;
+        try {
+          reloaded = sessionStorage.getItem(RELOAD_KEY) === '1';
+          if (!reloaded) sessionStorage.setItem(RELOAD_KEY, '1');
+        } catch { /* 저장소 사용 불가 시 새로고침하지 않음 */ }
+
+        if (reloaded) throw error;
+        window.location.reload();
+        return new Promise(() => {});
+      })
+  );
+}
+
+// 나머지 페이지는 해당 주소로 처음 이동할 때 불러온다.
+// 모든 페이지를 한 파일(681KB)에 담던 것을 페이지별 파일로 나눠 첫 로딩을 줄이기 위함.
+
+const AccountSettingsPage = lazyPage(() => import("../pages/AccountSettings/AccountSettingsPage"));
+const FavoritesPage = lazyPage(() => import("../pages/Favorites/FavoritesPage"));
+const MyPage = lazyPage(() => import("../pages/MyPage/MyPage"));
+const MyReviewsPage = lazyPage(() => import("../pages/MyReviews/MyReviewsPage"));
+const SearchPage = lazyPage(() => import("../pages/Search/SearchPage"));
+
+const RecommendationsPage = lazyPage(() => import("../pages/Recommendations/RecommendationsPage"));
+
+const ComparisonPage = lazyPage(() => import("../pages/Recommendations/ComparisonPage"));
+
+const HistoryPage = lazyPage(() => import("../pages/Club/History/HistoryPage"));
+const ClubDetailPage = lazyPage(() => import("../pages/Club/ClubDetail/ClubDetailPage"));
+const ClubRegisterPage = lazyPage(() => import("../pages/Club/ClubManage/ClubRegisterPage"));
+const ClubRegisterPreviewPage = lazyPage(() => import("../pages/Club/ClubManage/ClubRegisterPreviewPage"));
+const ClubUpdatePage = lazyPage(() => import("../pages/Club/ClubManage/ClubUpdatePage"));
+const ClubUpdatePreviewPage = lazyPage(() => import("../pages/Club/ClubManage/ClubUpdatePreviewPage.jsx"));
+
+const SignupPage = lazyPage(() => import("../pages/Auth/SignupPage"));
+const FindAccountPage = lazyPage(() => import("../pages/Auth/FindAccountPage"));
+
+const InterviewReviewPage = lazyPage(() => import("../pages/Interview/InterviewReviewPage"));
+
+const AiInterviewSetupPage = lazyPage(() => import("../pages/AiInterview/AiInterviewSetupPage"));
+const AiInterviewSessionPage = lazyPage(() => import("../pages/AiInterview/AiInterviewSessionPage"));
+const AiInterviewCompletePage = lazyPage(() => import("../pages/AiInterview/AiInterviewCompletePage"));
+const AiInterviewResultPage = lazyPage(() => import("../pages/AiInterview/AiInterviewResultPage"));
+const AiInterviewFeedbackPage = lazyPage(() => import("../pages/AiInterview/AiInterviewFeedbackPage"));
 
 export default function Router() {
   return (
     <BrowserRouter>
+      <Suspense fallback={<div className="page-loading">불러오는 중...</div>}>
       <Routes>
         <Route
           path="/"
@@ -224,6 +256,7 @@ export default function Router() {
           }
         />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }
