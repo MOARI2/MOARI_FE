@@ -158,7 +158,7 @@ const HomePage = () => {
   };
 
   return (
-    <div>
+    <div style={{ background: '#fff', minHeight: '100vh' }}>
       <Header showSwitch={true} clubType={clubType} setClubType={setClubType} />
 
       <div style={{ width: '100%', height: '250px', background: '#EEEDFE', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
