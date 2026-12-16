@@ -163,7 +163,7 @@ const HomePage = () => {
 
       <div style={{ width: '100%', height: '250px', background: '#EEEDFE', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', position: 'relative' }}>
         <div style={{ color: '#534AB7', fontSize: '45px', fontWeight: '700', marginBottom: '20px' }}>
-          {clubType === 'internal' ? '우리 학교 동아리를 한눈에' : '전국의 동아리를 한눈에'}
+          {clubType === 'internal' ? '우리 학교 동아리를 한눈에 (CI/CD 테스트 배포)' : '전국의 동아리를 한눈에'}
         </div>
         <div style={{ width: '800px', height: '75px', position: 'relative' }}>
           <input type="text" placeholder="동아리 이름, 소개, 활동내용으로 검색" value={keyword} onChange={(e) => setKeyword(e.target.value)} onKeyDown={handleKeyDown} style={{ width: '100%', height: '100%', padding: '0 23px', borderRadius: '38px', border: 'none', fontSize: '21px', outline: 'none', boxSizing: 'border-box' }} />
